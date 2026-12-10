@@ -1,0 +1,52 @@
+FALCON AERO VJ-1  -  Microsoft Flight Simulator 2020 aircraft project
+====================================================================
+
+BUILD IT (one time)
+1. Unzip this folder to C:\MSFS Projects\FalconAeroVJ1Project
+2. Start MSFS 2020. Options > General Options > Developers > Developer Mode = ON.
+3. In the Dev Mode bar at the top: File > Open project...
+   Pick C:\MSFS Projects\FalconAeroVJ1Project\FalconAeroVJ1.xml
+4. In the Project Editor window click "Build All".
+   The finished package appears in:
+   C:\MSFS Projects\FalconAeroVJ1Project\Packages\falconaero-aircraft-vj1
+5. Copy that "falconaero-aircraft-vj1" folder into your MSFS Community folder.
+6. Restart MSFS. The plane is listed as "Falcon Aero VJ-1 Forest Camo".
+
+FLY IT
+- Start on a runway (engines running) or press Ctrl+E to auto-start engines.
+- Flaps:  F7 = one notch down, F6 = one notch up, F8 = all the way (VTOL).
+  Notches: UP, 15, 30, VTOL. The big leading-edge slats slide out and droop
+  together with the flaps.
+- Normal takeoff: flaps 15, full power, rotate at about 95 kt.
+- Stall: about 82 kt clean, about 70 kt with flaps 30.
+- Thrust to weight 2:1 (two 13,200 lbf engines). Top speed Mach 2.0 up high
+  (best around 40,000 ft); red line 750 kt indicated down low.
+
+VTOL
+- Press F8 (flaps last notch = VTOL). The nozzles swing down in about 8 seconds.
+- In VTOL mode the throttle sets climb or sink:
+    50% throttle = hold height, 100% = climb 2000 fpm, 0% = sink 1500 fpm.
+- Stick tilts the jet up to 12 deg pitch / 15 deg bank and it moves that way.
+  Let go of the stick and it levels itself. Rudder turns it.
+- To fly away: climb a little, then press F6 (flaps 30). The nozzles swing back
+  and the jet speeds up.
+- To land vertically: slow below about 60 kt, press F8, wait for "VTOL" on the
+  screen, then bring the throttle a bit below 50%.
+- Tip: before your first vertical takeoff, move the stick fully forward and back
+  and fully left and right once while on the ground.
+
+COCKPIT
+- Centre screen: attitude, speed, height, climb rate, heading, mode
+  (CONV / TRANSITION / VTOL), nozzle angle, throttle, N1, flaps, gear, fuel, G.
+- Right screen: engine N1 bars, EGT, fuel flow, fuel, hydraulics, nozzle bar,
+  gear lights.
+- Live needle gauges: airspeed, altimeter, vertical speed, nozzle angle.
+- Lamps: 3 green gear lights, VTOL and TRANSITION (amber), LOW FUEL and
+  PARKING BRAKE (red).
+- Stick, both throttles, flap lever and gear handle move with your controls.
+
+HANDY SETTINGS FILES (in PackageSources\SimObjects\Airplanes\FalconAero_VJ1)
+- flight_model.cfg : weights, wing, stall speeds, flaps
+- engines.cfg      : static_thrust = 9000 per engine
+- model\FalconAero_VJ1.xml : animations and the VTOL logic
+After changing any file, click "Build All" again in Dev Mode.

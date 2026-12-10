@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{7CE1FA33-57DB-5486-8189-031CE1B9E46A}">
+    <LODS>
+        <LOD minSize="0" ModelFile="FalconAero_VJ1.gltf"/>
+    </LODS>
+    <Behaviors>
+        <Include ModelBehaviorFile="Asobo\Common.xml"/>
+        <Include ModelBehaviorFile="Asobo\Exterior.xml"/>
+        <Include ModelBehaviorFile="Asobo\Generic\FX.xml"/>
+
+        <Component ID="FALCONVJ1_HANDLING">
+            <UseTemplate Name="ASOBO_HANDLING_Elevator_Template">
+                <ANIM_NAME>FALCONVJ1_elevator</ANIM_NAME>
+            </UseTemplate>
+            <UseTemplate Name="ASOBO_HANDLING_Aileron_Template">
+                <ANIM_NAME_LEFT>FALCONVJ1_aileron_L</ANIM_NAME_LEFT>
+                <ANIM_NAME_RIGHT>FALCONVJ1_aileron_R</ANIM_NAME_RIGHT>
+            </UseTemplate>
+            <UseTemplate Name="ASOBO_HANDLING_Rudder_Template">
+                <ANIM_NAME>FALCONVJ1_rudder</ANIM_NAME>
+            </UseTemplate>
+        </Component>
+
+        <Component ID="FALCONVJ1_FLAPS">
+            <UseTemplate Name="ASOBO_GT_Anim_Code">
+                <ANIM_NAME>FALCONVJ1_flaps</ANIM_NAME>
+                <ANIM_LENGTH>100</ANIM_LENGTH>
+                <ANIM_CODE>(A:TRAILING EDGE FLAPS LEFT PERCENT, percent)</ANIM_CODE>
+            </UseTemplate>
+        </Component>
+
+        <Component ID="FALCONVJ1_SLATS">
+            <UseTemplate Name="ASOBO_GT_Anim_Code">
+                <ANIM_NAME>FALCONVJ1_slats</ANIM_NAME>
+                <ANIM_LENGTH>100</ANIM_LENGTH>
+                <ANIM_CODE>(A:LEADING EDGE FLAPS LEFT PERCENT, percent)</ANIM_CODE>
+            </UseTemplate>
+        </Component>
+
+        <Component ID="FALCONVJ1_NOZZLES">
+            <UseTemplate Name="ASOBO_GT_Anim_Code">
+                <ANIM_NAME>FALCONVJ1_nozzles</ANIM_NAME>
+                <ANIM_LENGTH>100</ANIM_LENGTH>
+                <ANIM_CODE>(L:FALCONVJ1_noz, number) 90 / 100 * 0 max 100 min</ANIM_CODE>
+            </UseTemplate>
+        </Component>
+
+        <Component ID="FALCONVJ1_GEARS">
+            <UseTemplate Name="ASOBO_GEAR_Center_Template">
+                <ANIM_NAME>FALCONVJ1_gear_nose</ANIM_NAME>
+            </UseTemplate>
+            <UseTemplate Name="ASOBO_GEAR_Left_Template">
+                <ANIM_NAME>FALCONVJ1_gear_L</ANIM_NAME>
+            </UseTemplate>
+            <UseTemplate Name="ASOBO_GEAR_Right_Template">
+                <ANIM_NAME>FALCONVJ1_gear_R</ANIM_NAME>
+            </UseTemplate>
+        </Component>
+
+        <Component ID="LANDING_FX">
+            <UseTemplate Name="ASOBO_LANDING_FX"/>
+        </Component>
+
+        <!-- VTOL / hover logic (also runs from the interior model; a time stamp
+             makes sure it is applied once per frame) -->
+        <Component ID="FALCONVJ1_VTOL_LOGIC">
+            <UseTemplate Name="ASOBO_GT_Update">
+                <FREQUENCY>60</FREQUENCY>
+                <UPDATE_CODE>
+                (E:SIMULATION TIME, seconds) (&gt;L:FALCONVJ1_t, number)
+                (L:FALCONVJ1_t, number) (L:FALCONVJ1_tstamp, number) - (&gt;L:FALCONVJ1_dt, number)
+                (L:FALCONVJ1_dt, number) 0.5 -1 * &lt; (L:FALCONVJ1_dt, number) 5 &gt; or if{
+                    (L:FALCONVJ1_t, number) (&gt;L:FALCONVJ1_tstamp, number)
+                    (A:PLANE PITCH DEGREES, radians) (&gt;L:FALCONVJ1_pp, number)
+                    (A:PLANE BANK DEGREES, radians) (&gt;L:FALCONVJ1_pb, number)
+                    (A:PLANE HEADING DEGREES TRUE, radians) (&gt;L:FALCONVJ1_ph, number)
+                } els{
+                    (L:FALCONVJ1_dt, number) 0.0005 &gt; if{
+                        (L:FALCONVJ1_t, number) (&gt;L:FALCONVJ1_tstamp, number)
+                        (L:FALCONVJ1_dt, number) 0.1 min (&gt;L:FALCONVJ1_dt, number)
+                        (L:FALCONVJ1_init, number) 1 != if{
+                            0.02 (&gt;L:FALCONVJ1_npx, number)
+                            0 (&gt;L:FALCONVJ1_npz, number)
+                            0 (&gt;L:FALCONVJ1_nbx, number)
+                            0.02 (&gt;L:FALCONVJ1_nbz, number)
+                            0.02 (&gt;L:FALCONVJ1_nhy, number)
+                            0.02 (&gt;L:FALCONVJ1_dx, number)
+                            0.02 (&gt;L:FALCONVJ1_dy, number)
+                            0.02 (&gt;L:FALCONVJ1_dz, number)
+                            0.02 (&gt;L:FALCONVJ1_ddp, number)
+                            0.02 (&gt;L:FALCONVJ1_ddb, number)
+                            0 (&gt;L:FALCONVJ1_ce, number)
+                            0 (&gt;L:FALCONVJ1_ca, number)
+                            0 (&gt;L:FALCONVJ1_cr, number)
+                            0 (&gt;L:FALCONVJ1_erp, number)
+                            0 (&gt;L:FALCONVJ1_ern, number)
+                            0 (&gt;L:FALCONVJ1_arp, number)
+                            0 (&gt;L:FALCONVJ1_arn, number)
+                            0 (&gt;L:FALCONVJ1_noz, number)
+                            (A:PLANE PITCH DEGREES, radians) (&gt;L:FALCONVJ1_pp, number)
+                            (A:PLANE BANK DEGREES, radians) (&gt;L:FALCONVJ1_pb, number)
+                            (A:PLANE HEADING DEGREES TRUE, radians) (&gt;L:FALCONVJ1_ph, number)
+                            1 (&gt;L:FALCONVJ1_init, number)
+                        }
+                        (A:PLANE PITCH DEGREES, radians) (&gt;L:FALCONVJ1_pitch, number)
+                        (A:PLANE BANK DEGREES, radians) (&gt;L:FALCONVJ1_bank, number)
+                        (A:PLANE HEADING DEGREES TRUE, radians) (&gt;L:FALCONVJ1_hdg, number)
+                        (A:ROTATION VELOCITY BODY X, radians per second) (&gt;L:FALCONVJ1_rx, number)
+                        (A:ROTATION VELOCITY BODY Y, radians per second) (&gt;L:FALCONVJ1_ry, number)
+                        (A:ROTATION VELOCITY BODY Z, radians per second) (&gt;L:FALCONVJ1_rz, number)
+                        (L:FALCONVJ1_pitch, number) (L:FALCONVJ1_pp, number) - (L:FALCONVJ1_dt, number) / (&gt;L:FALCONVJ1_dpr, number)
+                        (L:FALCONVJ1_bank, number) (L:FALCONVJ1_pb, number) - (L:FALCONVJ1_dt, number) / (&gt;L:FALCONVJ1_dbr, number)
+                        (L:FALCONVJ1_hdg, number) (L:FALCONVJ1_ph, number) - (&gt;L:FALCONVJ1_dhw, number)
+                        (L:FALCONVJ1_dhw, number) 6.2831853 (L:FALCONVJ1_dhw, number) 3.14159265 + 6.2831853 / flr * - (&gt;L:FALCONVJ1_dhw, number)
+                        (L:FALCONVJ1_dhw, number) (L:FALCONVJ1_dt, number) / (&gt;L:FALCONVJ1_dhr, number)
+                        (L:FALCONVJ1_pitch, number) (&gt;L:FALCONVJ1_pp, number)
+                        (L:FALCONVJ1_bank, number) (&gt;L:FALCONVJ1_pb, number)
+                        (L:FALCONVJ1_hdg, number) (&gt;L:FALCONVJ1_ph, number)
+                        (A:AIRSPEED INDICATED, knots) (&gt;L:FALCONVJ1_ias, number)
+                        (A:SIM ON GROUND, bool) (&gt;L:FALCONVJ1_onground, number)
+                        1 (L:FALCONVJ1_dt, number) 0.7 * - (&gt;L:FALCONVJ1_dec, number)
+                        (L:FALCONVJ1_rx, number) abs (L:FALCONVJ1_rz, number) abs + 0.004 &gt; (L:FALCONVJ1_bank, number) abs 1.2 &lt; and (L:FALCONVJ1_pitch, number) abs 1.2 &lt; and if{
+                            (L:FALCONVJ1_npx, number) (L:FALCONVJ1_dec, number) * (L:FALCONVJ1_dpr, number) (L:FALCONVJ1_rx, number) * (L:FALCONVJ1_dt, number) * + (&gt;L:FALCONVJ1_npx, number)
+                            (L:FALCONVJ1_npz, number) (L:FALCONVJ1_dec, number) * (L:FALCONVJ1_dpr, number) (L:FALCONVJ1_rz, number) * (L:FALCONVJ1_dt, number) * + (&gt;L:FALCONVJ1_npz, number)
+                            (L:FALCONVJ1_nbx, number) (L:FALCONVJ1_dec, number) * (L:FALCONVJ1_dbr, number) (L:FALCONVJ1_rx, number) * (L:FALCONVJ1_dt, number) * + (&gt;L:FALCONVJ1_nbx, number)
+                            (L:FALCONVJ1_nbz, number) (L:FALCONVJ1_dec, number) * (L:FALCONVJ1_dbr, number) (L:FALCONVJ1_rz, number) * (L:FALCONVJ1_dt, number) * + (&gt;L:FALCONVJ1_nbz, number)
+                            (L:FALCONVJ1_dx, number) (L:FALCONVJ1_dec, number) * (L:FALCONVJ1_rx, number) (L:FALCONVJ1_rx, number) * (L:FALCONVJ1_dt, number) * + (&gt;L:FALCONVJ1_dx, number)
+                            (L:FALCONVJ1_dz, number) (L:FALCONVJ1_dec, number) * (L:FALCONVJ1_rz, number) (L:FALCONVJ1_rz, number) * (L:FALCONVJ1_dt, number) * + (&gt;L:FALCONVJ1_dz, number)
+                            (L:FALCONVJ1_ddp, number) (L:FALCONVJ1_dec, number) * (L:FALCONVJ1_dpr, number) (L:FALCONVJ1_dpr, number) * (L:FALCONVJ1_dt, number) * + (&gt;L:FALCONVJ1_ddp, number)
+                            (L:FALCONVJ1_ddb, number) (L:FALCONVJ1_dec, number) * (L:FALCONVJ1_dbr, number) (L:FALCONVJ1_dbr, number) * (L:FALCONVJ1_dt, number) * + (&gt;L:FALCONVJ1_ddb, number)
+                        }
+                        (L:FALCONVJ1_ry, number) abs 0.004 &gt; if{
+                            (L:FALCONVJ1_nhy, number) (L:FALCONVJ1_dec, number) * (L:FALCONVJ1_dhr, number) (L:FALCONVJ1_ry, number) * (L:FALCONVJ1_dt, number) * + (&gt;L:FALCONVJ1_nhy, number)
+                            (L:FALCONVJ1_dy, number) (L:FALCONVJ1_dec, number) * (L:FALCONVJ1_ry, number) (L:FALCONVJ1_ry, number) * (L:FALCONVJ1_dt, number) * + (&gt;L:FALCONVJ1_dy, number)
+                        }
+                        (L:FALCONVJ1_dx, number) 1e-06 max (&gt;L:FALCONVJ1_dx, number)
+                        (L:FALCONVJ1_dy, number) 1e-06 max (&gt;L:FALCONVJ1_dy, number)
+                        (L:FALCONVJ1_dz, number) 1e-06 max (&gt;L:FALCONVJ1_dz, number)
+                        (L:FALCONVJ1_ddp, number) 1e-06 max (&gt;L:FALCONVJ1_ddp, number)
+                        (L:FALCONVJ1_ddb, number) 1e-06 max (&gt;L:FALCONVJ1_ddb, number)
+                        (L:FALCONVJ1_npx, number) abs (L:FALCONVJ1_dx, number) (L:FALCONVJ1_ddp, number) * sqrt / (L:FALCONVJ1_nbz, number) abs (L:FALCONVJ1_dz, number) (L:FALCONVJ1_ddb, number) * sqrt / + (&gt;L:FALCONVJ1_cn, number)
+                        (L:FALCONVJ1_npz, number) abs (L:FALCONVJ1_dz, number) (L:FALCONVJ1_ddp, number) * sqrt / (L:FALCONVJ1_nbx, number) abs (L:FALCONVJ1_dx, number) (L:FALCONVJ1_ddb, number) * sqrt / + (&gt;L:FALCONVJ1_cs, number)
+                        (L:FALCONVJ1_cs, number) (L:FALCONVJ1_cn, number) 1.5 * &gt; (&gt;L:FALCONVJ1_swapped, number)
+                        (L:FALCONVJ1_npx, number) (L:FALCONVJ1_dx, number) / (&gt;L:FALCONVJ1_gpx, number)
+                        (L:FALCONVJ1_gpx, number) 0 &gt;= 2 * 1 - (L:FALCONVJ1_gpx, number) abs 0.25 max 4 min * (&gt;L:FALCONVJ1_gpx, number)
+                        (L:FALCONVJ1_nbz, number) (L:FALCONVJ1_dz, number) / (&gt;L:FALCONVJ1_gbz, number)
+                        (L:FALCONVJ1_gbz, number) 0 &gt;= 2 * 1 - (L:FALCONVJ1_gbz, number) abs 0.25 max 4 min * (&gt;L:FALCONVJ1_gbz, number)
+                        (L:FALCONVJ1_npz, number) (L:FALCONVJ1_dz, number) / (&gt;L:FALCONVJ1_gpz, number)
+                        (L:FALCONVJ1_gpz, number) 0 &gt;= 2 * 1 - (L:FALCONVJ1_gpz, number) abs 0.25 max 4 min * (&gt;L:FALCONVJ1_gpz, number)
+                        (L:FALCONVJ1_nbx, number) (L:FALCONVJ1_dx, number) / (&gt;L:FALCONVJ1_gbx, number)
+                        (L:FALCONVJ1_gbx, number) 0 &gt;= 2 * 1 - (L:FALCONVJ1_gbx, number) abs 0.25 max 4 min * (&gt;L:FALCONVJ1_gbx, number)
+                        (L:FALCONVJ1_nhy, number) (L:FALCONVJ1_dy, number) / (&gt;L:FALCONVJ1_ghy, number)
+                        (L:FALCONVJ1_ghy, number) 0 &gt;= 2 * 1 - (L:FALCONVJ1_ghy, number) abs 0.25 max 4 min * (&gt;L:FALCONVJ1_ghy, number)
+                        (A:FLAPS HANDLE INDEX, number) (&gt;L:FALCONVJ1_flapidx, number)
+                        (L:FALCONVJ1_flapidx, number) 3 &gt;= 90 * (&gt;L:FALCONVJ1_noztgt, number)
+                        (L:FALCONVJ1_noz, number) (L:FALCONVJ1_noztgt, number) (L:FALCONVJ1_noz, number) - 12 -1 * (L:FALCONVJ1_dt, number) * max 12 (L:FALCONVJ1_dt, number) * min + (&gt;L:FALCONVJ1_noz, number)
+                        (L:FALCONVJ1_noz, number) 0.0174533 * (&gt;L:FALCONVJ1_nrad, number)
+                        (L:FALCONVJ1_nrad, number) sin (&gt;L:FALCONVJ1_sn, number)
+                        (L:FALCONVJ1_nrad, number) cos (&gt;L:FALCONVJ1_cnz, number)
+                        (L:FALCONVJ1_sn, number) 110 (L:FALCONVJ1_ias, number) - 60 / 0 max 1 min * (&gt;L:FALCONVJ1_hv, number)
+                        (L:FALCONVJ1_sn, number) 90 (L:FALCONVJ1_ias, number) - 50 / 0 max 1 min * 1 (L:FALCONVJ1_onground, number) - * (&gt;L:FALCONVJ1_h, number)
+                        (L:FALCONVJ1_noz, number) 1 &gt; (L:FALCONVJ1_noz, number) 85 &gt; + (&gt;L:FALCONVJ1_mode, number)
+                        (A:ELEVATOR POSITION, position) (&gt;L:FALCONVJ1_elev, number)
+                        (A:AILERON POSITION, position) (&gt;L:FALCONVJ1_ail, number)
+                        (A:RUDDER POSITION, position) (&gt;L:FALCONVJ1_rud, number)
+                        (L:FALCONVJ1_onground, number) 0 == (L:FALCONVJ1_ias, number) 90 &gt; and (L:FALCONVJ1_noz, number) 1 &lt; and if{
+                            1 (L:FALCONVJ1_dt, number) 0.05 * - (&gt;L:FALCONVJ1_dec2, number)
+                            (L:FALCONVJ1_ce, number) (L:FALCONVJ1_dec2, number) * (L:FALCONVJ1_elev, number) (L:FALCONVJ1_dpr, number) * (L:FALCONVJ1_dt, number) * + (&gt;L:FALCONVJ1_ce, number)
+                            (L:FALCONVJ1_ca, number) (L:FALCONVJ1_dec2, number) * (L:FALCONVJ1_ail, number) (L:FALCONVJ1_dbr, number) * (L:FALCONVJ1_dt, number) * + (&gt;L:FALCONVJ1_ca, number)
+                            (L:FALCONVJ1_cr, number) (L:FALCONVJ1_dec2, number) * (L:FALCONVJ1_rud, number) (L:FALCONVJ1_dhr, number) * (L:FALCONVJ1_dt, number) * + (&gt;L:FALCONVJ1_cr, number)
+                        }
+                        (A:ELEVATOR DEFLECTION, radians) abs (&gt;L:FALCONVJ1_edef, number)
+                        (A:AILERON LEFT DEFLECTION, radians) abs (&gt;L:FALCONVJ1_adef, number)
+                        (L:FALCONVJ1_elev, number) abs 0.3 &gt; if{
+                            (L:FALCONVJ1_edef, number) (L:FALCONVJ1_elev, number) abs / (&gt;L:FALCONVJ1_er, number)
+                            (L:FALCONVJ1_elev, number) 0 &gt; if{
+                                (L:FALCONVJ1_erp, number) (L:FALCONVJ1_er, number) max (&gt;L:FALCONVJ1_erp, number)
+                            } els{
+                                (L:FALCONVJ1_ern, number) (L:FALCONVJ1_er, number) max (&gt;L:FALCONVJ1_ern, number)
+                            }
+                        }
+                        (L:FALCONVJ1_ail, number) abs 0.3 &gt; if{
+                            (L:FALCONVJ1_adef, number) (L:FALCONVJ1_ail, number) abs / (&gt;L:FALCONVJ1_ar, number)
+                            (L:FALCONVJ1_ail, number) 0 &gt; if{
+                                (L:FALCONVJ1_arp, number) (L:FALCONVJ1_ar, number) max (&gt;L:FALCONVJ1_arp, number)
+                            } els{
+                                (L:FALCONVJ1_arn, number) (L:FALCONVJ1_ar, number) max (&gt;L:FALCONVJ1_arn, number)
+                            }
+                        }
+                        1 (&gt;L:FALCONVJ1_eu, number)
+                        (L:FALCONVJ1_erp, number) 0 &gt; (L:FALCONVJ1_ern, number) 0 &gt; and (L:FALCONVJ1_erp, number) (L:FALCONVJ1_ern, number) - abs 0.12 (L:FALCONVJ1_erp, number) (L:FALCONVJ1_ern, number) max * &gt; and if{
+                            (L:FALCONVJ1_erp, number) (L:FALCONVJ1_ern, number) - 0 &gt;= 2 * 1 - (&gt;L:FALCONVJ1_eu, number)
+                        }
+                        (L:FALCONVJ1_ce, number) abs 0.05 &gt; if{
+                            (L:FALCONVJ1_ce, number) 0 &gt;= 2 * 1 - 1 -1 * * (&gt;L:FALCONVJ1_eu, number)
+                        }
+                        1 (&gt;L:FALCONVJ1_au, number)
+                        (L:FALCONVJ1_arp, number) 0 &gt; (L:FALCONVJ1_arn, number) 0 &gt; and (L:FALCONVJ1_arp, number) (L:FALCONVJ1_arn, number) - abs 0.12 (L:FALCONVJ1_arp, number) (L:FALCONVJ1_arn, number) max * &gt; and if{
+                            (L:FALCONVJ1_arn, number) (L:FALCONVJ1_arp, number) - 0 &gt;= 2 * 1 - (&gt;L:FALCONVJ1_au, number)
+                        }
+                        (L:FALCONVJ1_ca, number) abs 0.05 &gt; if{
+                            (L:FALCONVJ1_ca, number) 0 &gt;= 2 * 1 - 1 -1 * * (&gt;L:FALCONVJ1_au, number)
+                        }
+                        1 (&gt;L:FALCONVJ1_ru, number)
+                        (L:FALCONVJ1_cr, number) abs 0.05 &gt; if{
+                            (L:FALCONVJ1_cr, number) 0 &gt;= 2 * 1 - (&gt;L:FALCONVJ1_ru, number)
+                        }
+                        (A:TOTAL WEIGHT, pounds) 1000 max (&gt;L:FALCONVJ1_wt, number)
+                        (A:TURB ENG JET THRUST:1, pounds) (A:TURB ENG JET THRUST:2, pounds) + (&gt;L:FALCONVJ1_thr_lbf, number)
+                        (A:VELOCITY BODY Z, feet per second) (&gt;L:FALCONVJ1_vzb, number)
+                        (L:FALCONVJ1_noz, number) 0.5 &gt; (L:FALCONVJ1_onground, number) 0 == (L:FALCONVJ1_vzb, number) 1.5 &gt; or and if{
+                            (L:FALCONVJ1_vzb, number) (L:FALCONVJ1_thr_lbf, number) 1 (L:FALCONVJ1_cnz, number) - * (L:FALCONVJ1_wt, number) / 32.174 * (L:FALCONVJ1_dt, number) * - (&gt;L:FALCONVJ1_vzb, number)
+                            (L:FALCONVJ1_vzb, number) (&gt;A:VELOCITY BODY Z, feet per second)
+                        }
+                        (A:GENERAL ENG THROTTLE LEVER POSITION:1, percent over 100) (&gt;L:FALCONVJ1_thl, number)
+                        (L:FALCONVJ1_thl, number) 0.5 &gt;= (L:FALCONVJ1_thl, number) 0.5 - * 66.667 * (L:FALCONVJ1_thl, number) 0.5 &lt; (L:FALCONVJ1_thl, number) 0.5 - * 50 * + (&gt;L:FALCONVJ1_vst, number)
+                        (A:VELOCITY WORLD Y, feet per second) (&gt;L:FALCONVJ1_vs, number)
+                        0 (&gt;L:FALCONVJ1_lift, number)
+                        (L:FALCONVJ1_hv, number) 0.01 &gt; (L:FALCONVJ1_onground, number) 0 == (L:FALCONVJ1_vst, number) 0.5 &gt; or and if{
+                            26400 (L:FALCONVJ1_sn, number) * (L:FALCONVJ1_wt, number) / 32.174 * (&gt;L:FALCONVJ1_cap, number)
+                            32.174 (L:FALCONVJ1_hv, number) * 1.8 (L:FALCONVJ1_vst, number) (L:FALCONVJ1_vs, number) - * (L:FALCONVJ1_hv, number) * + 0 max (L:FALCONVJ1_cap, number) min (&gt;L:FALCONVJ1_lift, number)
+                            (A:VELOCITY BODY Y, feet per second) (&gt;L:FALCONVJ1_vyb, number)
+                            (L:FALCONVJ1_vyb, number) (L:FALCONVJ1_lift, number) (L:FALCONVJ1_dt, number) * + (&gt;A:VELOCITY BODY Y, feet per second)
+                            (L:FALCONVJ1_ias, number) 45 &lt; if{
+                                (A:VELOCITY BODY X, feet per second) (&gt;L:FALCONVJ1_vxb, number)
+                                (L:FALCONVJ1_vxb, number) (L:FALCONVJ1_vxb, number) 0.35 * (L:FALCONVJ1_hv, number) * (L:FALCONVJ1_dt, number) * - (&gt;A:VELOCITY BODY X, feet per second)
+                                (A:VELOCITY BODY Z, feet per second) (&gt;L:FALCONVJ1_vzb, number)
+                                (L:FALCONVJ1_vzb, number) (L:FALCONVJ1_vzb, number) 0.2 * (L:FALCONVJ1_hv, number) * (L:FALCONVJ1_dt, number) * - (&gt;A:VELOCITY BODY Z, feet per second)
+                            }
+                        }
+                        (L:FALCONVJ1_lift, number) 32.174 / (&gt;L:FALCONVJ1_liftg, number)
+                        (L:FALCONVJ1_h, number) 0.01 &gt; if{
+                            (L:FALCONVJ1_eu, number) (L:FALCONVJ1_elev, number) * 0.21 -1 * * (&gt;L:FALCONVJ1_ptgt, number)
+                            (L:FALCONVJ1_au, number) (L:FALCONVJ1_ail, number) * 0.26 -1 * * (&gt;L:FALCONVJ1_btgt, number)
+                            2.2 (L:FALCONVJ1_ptgt, number) (L:FALCONVJ1_pitch, number) - * (&gt;L:FALCONVJ1_dpc, number)
+                            2.2 (L:FALCONVJ1_btgt, number) (L:FALCONVJ1_bank, number) - * (&gt;L:FALCONVJ1_dbc, number)
+                            (L:FALCONVJ1_ru, number) (L:FALCONVJ1_rud, number) * 0.45 * (&gt;L:FALCONVJ1_dhc, number)
+                            1 (L:FALCONVJ1_h, number) 5 * (L:FALCONVJ1_dt, number) * min (&gt;L:FALCONVJ1_k, number)
+                            (L:FALCONVJ1_swapped, number) if{
+                                (L:FALCONVJ1_dbc, number) (L:FALCONVJ1_gbx, number) / (&gt;L:FALCONVJ1_rxc, number)
+                                (L:FALCONVJ1_dpc, number) (L:FALCONVJ1_gpz, number) / (&gt;L:FALCONVJ1_rzc, number)
+                            } els{
+                                (L:FALCONVJ1_dpc, number) (L:FALCONVJ1_gpx, number) / (&gt;L:FALCONVJ1_rxc, number)
+                                (L:FALCONVJ1_dbc, number) (L:FALCONVJ1_gbz, number) / (&gt;L:FALCONVJ1_rzc, number)
+                            }
+                            (L:FALCONVJ1_dhc, number) (L:FALCONVJ1_ghy, number) / (&gt;L:FALCONVJ1_ryc, number)
+                            (L:FALCONVJ1_rx, number) (L:FALCONVJ1_rxc, number) (L:FALCONVJ1_rx, number) - (L:FALCONVJ1_k, number) * + (&gt;A:ROTATION VELOCITY BODY X, radians per second)
+                            (L:FALCONVJ1_ry, number) (L:FALCONVJ1_ryc, number) (L:FALCONVJ1_ry, number) - (L:FALCONVJ1_k, number) * + (&gt;A:ROTATION VELOCITY BODY Y, radians per second)
+                            (L:FALCONVJ1_rz, number) (L:FALCONVJ1_rzc, number) (L:FALCONVJ1_rz, number) - (L:FALCONVJ1_k, number) * + (&gt;A:ROTATION VELOCITY BODY Z, radians per second)
+                        }
+                    }
+                }
+                </UPDATE_CODE>
+            </UseTemplate>
+        </Component>
+    </Behaviors>
+</ModelInfo>

@@ -1,0 +1,27 @@
+falconvj1-hud { display: block; width: 100%; height: 100%; }
+#hudroot { position: absolute; left: 0; top: 0; width: 1024px; height: 768px; overflow: hidden;
+  background: #000; color: #4dff7a; font-family: "Roboto-Bold", Arial, sans-serif; }
+#horizon { position: absolute; left: 212px; top: 84px; width: 600px; height: 600px; overflow: hidden;
+  border-radius: 50%; border: 3px solid #2a7a3d; }
+#sky, #earth, #ladder { position: absolute; left: -300px; width: 1200px; }
+#sky { top: -900px; height: 1200px; background: #0b2a4a; }
+#earth { top: 300px; height: 1200px; background: #3a2a14; border-top: 3px solid #e8e8e8; }
+#ladder { top: 0; height: 600px; }
+.rung { position: absolute; left: 500px; width: 200px; height: 0; border-top: 2px solid #e8e8e8; }
+.rung span { position: absolute; top: -14px; left: 212px; font-size: 22px; color: #e8e8e8; }
+#wings { position: absolute; left: 392px; top: 380px; width: 240px; height: 8px; background: #ffd34d; }
+#wings:after { content: ""; position: absolute; left: 112px; top: -4px; width: 16px; height: 16px; background: #ffd34d; border-radius: 50%; }
+.tape { position: absolute; top: 250px; width: 190px; text-align: center; }
+.tape.left { left: 10px; }
+.tape.right { right: 10px; }
+.lbl { font-size: 26px; opacity: 0.85; }
+.big { font-size: 72px; border: 3px solid #4dff7a; margin: 6px 0 14px 0; padding: 4px 0; background: rgba(0,0,0,0.5); }
+.mid { font-size: 44px; }
+#hdgbox { position: absolute; top: 14px; left: 0; width: 1024px; text-align: center; font-size: 46px; }
+#modebox { position: absolute; top: 70px; left: 0; width: 1024px; text-align: center; font-size: 30px; }
+#mode { display: inline-block; font-size: 40px; padding: 0 18px; border: 3px solid #4dff7a; background: rgba(0,0,0,0.6); }
+#mode.vtol { color: #000; background: #ffd34d; border-color: #ffd34d; }
+#mode.trans { color: #ffd34d; border-color: #ffd34d; }
+#hint { font-size: 26px; color: #ffd34d; }
+#bottom { position: absolute; bottom: 8px; left: 0; width: 1024px; display: flex; justify-content: space-around; font-size: 30px; background: rgba(0,0,0,0.6); }
+.off #hudroot { display: none; }
